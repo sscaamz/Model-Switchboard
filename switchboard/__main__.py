@@ -17,8 +17,8 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
     config.setdefault("server", {})
     config.setdefault("providers", {})
     config.setdefault("models", {})
-    if not config["providers"] or not config["models"]:
-        raise ValueError("Configure at least one provider and one model alias.")
+    if not config["models"]:
+        raise ValueError("Configure at least one model alias.")
     for alias, entry in config["models"].items():
         provider_name = entry.get("provider")
         if provider_name not in config["providers"]:
@@ -29,6 +29,8 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         parsed = urlsplit(base_url)
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
             raise ValueError(f"Provider {provider_name!r} needs a valid HTTP(S) base_url.")
+    if not config["providers"]:
+        raise ValueError("Configure at least one provider.")
     return config
 
 
