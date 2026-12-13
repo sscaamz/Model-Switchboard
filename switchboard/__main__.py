@@ -128,7 +128,7 @@ def make_handler(config: dict[str, Any]) -> type[BaseHTTPRequestHandler]:
                     self.send_header("Cache-Control", "no-cache")
                     self.end_headers()
                     while True:
-                        chunk = response.read(65536)
+                        chunk = response.read1(65536) if hasattr(response, "read1") else response.read(65536)
                         if not chunk:
                             break
                         self.wfile.write(chunk)
