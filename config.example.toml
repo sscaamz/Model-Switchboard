@@ -1,0 +1,22 @@
+[server]
+host = "127.0.0.1"
+port = 8787
+# Optional: clients must send Authorization: Bearer <key>.
+# gateway_api_key_env = "SWITCHBOARD_API_KEY"
+
+[providers.ollama]
+base_url = "http://127.0.0.1:11434/v1"
+default_model = "qwen2.5:7b"
+
+# Example hosted OpenAI-compatible endpoint:
+# [providers.hosted]
+# base_url = "https://api.example.com/v1"
+# api_key_env = "EXAMPLE_API_KEY"
+
+[models.local]
+provider = "ollama"
+model = "qwen2.5:7b"
+
+# [models.cloud]
+# provider = "hosted"
+# model = "some-model"
